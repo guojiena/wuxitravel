@@ -1,0 +1,71 @@
+﻿<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="docs/images/favicon.ico" />
+    <!-- 引入外部资源 -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.0.2/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.0.2/dist/leaflet.js"></script>
+    <script src="js/jquery-1.9.1.min.js"></script>
+    <script src="js/heatmap.js"></script>
+    <script src="js/leaflet-heatmap.js"></script>
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=5bcb6afac05f4da09ebf564ac1fcb23c"></script>
+    <!-- 引入自定义CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <title>无锡景区WebGIS系统</title>
+</head>
+<body>
+    <div class="container">
+        <div id="left-panel">
+            <div id="filter-box">
+                <!-- 第一行：景区等级 -->
+                <div class="filter-row">
+                    <label class="filter-label">景区等级：</label>
+                    <select id="level-filter">
+                        <option value="all">全部</option>
+                        <option value="5A">5A</option>
+                        <option value="4A">4A</option>
+                        <option value="3A">3A</option>
+                    </select>
+                </div>
+                <!-- 第二行：适合天气 -->
+                <div class="filter-row">
+                    <label class="filter-label">适合天气：</label>
+                    <select id="weather-filter">
+                        <option value="all">全部</option>
+                        <option value="晴">晴天</option>
+                        <option value="雨">雨天</option>
+                        <option value="阴">阴天</option>
+                    </select>
+                </div>
+                <button id="filter-btn" onclick="filterScenic()">筛选</button>
+                <button id="clear-filter-btn" onclick="clearFilter()">清空筛选</button>
+            </div>
+            <div id="search-box">
+                <input type="text" id="pname" placeholder="输入景区名称搜索..." />
+                <button id="search-btn" onclick="search()">搜索</button>
+            </div>
+            <div id="xiaoqulist"></div>
+            <div id="pagination"></div>
+            <div id="collection-panel" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <h4 style="margin: 0; font-size: 16px;">我的收藏</h4>
+                    <button id="clear-collect" onclick="clearCollection()" style="padding: 2px 8px; font-size: 12px; background: #f44336; color: white; border: none; border-radius: 3px; cursor: pointer;">清空</button>
+                </div>
+                <div id="collection-list" style="max-height: 150px; overflow-y: auto;"></div>
+            </div>
+        </div>
+
+        <div id="mapid">
+            <!-- 底图切换按钮组 -->
+            <div class="map-switch-container">
+                <button class="map-switch-btn vector active" onclick="switchToVector()">矢量图</button>
+                <button class="map-switch-btn satellite" onclick="switchToSatellite()">卫星图</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入自定义JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>

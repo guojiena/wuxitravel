@@ -1,0 +1,364 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    padding: 0;
+    height: 100vh; /* 页面高度占满屏幕 */
+    overflow: hidden; /* 禁止页面滚动 */
+}
+
+.container {
+    display: flex;
+    height: 100%; /* 容器高度继承屏幕高度 */
+}
+
+#left-panel {
+    width: 300px;
+    height: 100%;
+    border: 1px solid #ccc;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    z-index: 10; /* 确保在地图之上 */
+}
+
+#search-box {
+    margin-bottom: 10px;
+    display: flex;
+    gap: 5px;
+}
+
+#pname {
+    flex: 1;
+    padding: 5px;
+}
+
+#search-btn {
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+#xiaoqulist {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+.xiaoqudiv {
+    padding: 8px;
+    border: 1px solid #eee;
+    margin-bottom: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.xiaoqudiv:hover {
+    background-color: #f5f5f5;
+}
+
+.xiaoqudiv1 {
+    font-weight: bold;
+    color: #333;
+}
+
+.xiaoqudiv2 {
+    font-size: 12px;
+    color: #666;
+    margin-top: 3px;
+}
+
+#pagination {
+    text-align: center;
+    padding: 5px;
+}
+
+#pagination button {
+    background-color: #f7f7f8;
+    border: 1px solid #c8cfd5;
+    padding: 3px 8px;
+    margin: 0 2px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+#pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+#map-container {
+    flex: 1; /* 自动填充剩余宽度 */
+    height: 100%; /* 高度占满屏幕 */
+    position: relative;
+}
+
+#mapid {
+    height: 100%; /* 地图占满容器高度 */
+    width: 100%; /* 地图占满容器宽度 */
+    position: relative;
+}
+
+/* 底图切换按钮容器 - 固定在右上角 */
+.map-switch-container {
+    position: absolute;
+    z-index: 999;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 8px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.map-switch-btn {
+    width: 70px;
+    height: 32px;
+    border: none;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+    .map-switch-btn.vector {
+        background-color: #4CAF50;
+    }
+
+    .map-switch-btn.satellite {
+        background-color: #2196F3;
+    }
+
+    .map-switch-btn.active {
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8), 0 0 0 4px currentColor;
+        transform: scale(1.05);
+    }
+
+    .map-switch-btn:hover:not(.active) {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+/* 景区详情弹窗样式 */
+.custom-popup .leaflet-popup-content-wrapper {
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: none;
+    padding: 0;
+    overflow: hidden;
+}
+
+.custom-popup .leaflet-popup-tip {
+    background: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.popup-container {
+    width: 320px !important; /* 增大弹窗宽度，避免按钮被挤压 */
+    padding: 12px;
+}
+
+.popup-title {
+    margin: 0 0 10px 0;
+    color: #2c3e50;
+    font-size: 18px;
+    font-weight: 600;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.popup-info {
+    font-size: 14px;
+}
+
+.info-row {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.info-label {
+    display: inline-block;
+    width: 70px;
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+.info-value {
+    color: #34495e;
+}
+
+/* 景区等级标签样式 */
+.level-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+.level-5A {
+    background-color: #e74c3c; /* 红色标识5A */
+}
+
+.level-4A {
+    background-color: #f39c12; /* 橙色标识4A */
+}
+
+.level-3A {
+    background-color: #2ecc71; /* 绿色标识3A */
+}
+.nav-buttons {
+    display: flex !important; /* 强制flex布局，避免被其他样式覆盖 */
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #f0f0f0;
+    width: 100%; /* 占满弹窗宽度 */
+}
+
+.nav-btn {
+    flex: 1; /* 两个按钮平分宽度 */
+    padding: 6px 0;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap; /* 防止文字换行 */
+    text-align: center; /* 强制文本水平居中（核心属性） */
+    line-height: 1; /* 确保文字垂直居中，与按钮高度匹配 */
+}
+
+    .nav-btn:hover {
+        opacity: 0.9;
+    }
+
+    .nav-btn.gaode {
+        background-color: #2fc25b; /* 高德绿 */
+    }
+
+    .nav-btn.detail {
+        background-color: #3498db; /* 蓝色标识详情按钮 */
+    }
+
+    /* 收藏按钮（五角星样式）- 与原有按钮并列，位置不变 */
+    .nav-btn.collect {
+        flex: 1; /* 与其他按钮平分宽度 */
+        padding: 6px 0;
+        border: none;
+        border-radius: 4px;
+        color: #ccc; /* 默认空心灰色 */
+        font-size: 18px; /* 五角星大小适配按钮 */
+        cursor: pointer;
+        white-space: nowrap;
+        text-align: center;
+        line-height: 1;
+        background-color: transparent; /* 透明背景，仅显示五角星 */
+        transition: color 0.2s ease;
+    }
+
+        /* 收藏后状态（实心金色） */
+        .nav-btn.collect.active {
+            color: #ffd700; /* 金色五角星 */
+        }
+
+        /*  hover 效果优化 */
+        .nav-btn.collect:hover:not(.active) {
+            color: #ffb800; /* hover 时浅金色 */
+            opacity: 1; /* 覆盖原有 hover 透明度 */
+        }
+
+/* 五角星符号优化（避免文字偏移） */
+.collect-star {
+    display: inline-block;
+    line-height: 1;
+}
+
+/* 筛选栏样式优化 - 分行显示 + 并列按钮 */
+#filter-box {
+    margin-bottom: 10px;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+/* 每行筛选项容器 */
+.filter-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px; /* 行间距 */
+}
+
+    /* 最后一行去掉底部间距 */
+    .filter-row:last-child {
+        margin-bottom: 0;
+    }
+
+/* 筛选标签样式 */
+.filter-label {
+    display: inline-block;
+    width: 70px; /* 标签固定宽度，对齐更整齐 */
+    font-size: 14px;
+    color: #333;
+}
+
+/* 筛选下拉框样式 */
+#filter-box select {
+    flex: 1; /* 下拉框占满剩余宽度 */
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+}
+/* 按钮组：并列显示筛选和清空按钮 */
+.filter-btn-group {
+    display: flex;
+    gap: 8px; /* 按钮间距 */
+    margin-top: 8px;
+}
+/* 筛选按钮样式优化 */
+#filter-btn {
+    width: 100%;
+    padding: 6px 0;
+    margin-top: 8px; /* 与上方下拉框间距 */
+    background-color: #4285f4;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+    #filter-btn:hover {
+        background-color: #3367d6;
+    }
+/* 清空筛选按钮样式 */
+#clear-filter-btn {
+    flex: 1; /* 两个按钮平分宽度 */
+    padding: 6px 0;
+    background-color: #f5f5f5;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+    #clear-filter-btn:hover {
+        background-color: #e8e8e8;
+    }
+/* 收藏面板样式优化 */
+#collection-list div:hover {
+    background-color: #f5f5f5;
+}

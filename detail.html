@@ -1,0 +1,46 @@
+﻿<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>景区详情</title>
+    <!-- 引入外部样式文件 -->
+    <link rel="stylesheet" href="css/detail.css">
+    <!-- 引入地图依赖 -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.0.2/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.0.2/dist/leaflet.js"></script>
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=5bcb6afac05f4da09ebf564ac1fcb23c"></script>
+</head>
+<body>
+    <div class="detail-container">
+        <!-- 头部：景区名称、等级、天气 -->
+        <div class="detail-header">
+            <h1 class="detail-title" id="detail-name"></h1>
+            <span class="detail-level" id="detail-level"></span>
+            <div class="weather-card">
+                <div id="detail-weather">加载天气中...</div>
+                <div id="detail-weather-tips">获取建议中...</div>
+            </div>
+        </div>
+
+        <!-- 图片画廊 -->
+        <div class="image-gallery" id="image-gallery"></div>
+
+        <!-- 景区简介 -->
+        <div class="detail-content" id="detail-desc"></div>
+
+        <!-- 景区位置地图 -->
+        <div class="map-wrapper">
+            <!-- 新增：定位父级，用于按钮悬浮 -->
+            <div id="scenic-map" style="width: 100%; height: 350px; border-radius: 8px;"></div>
+        </div>
+        <!-- 返回按钮 -->
+        <a href="index.html" class="back-btn">返回地图</a>
+        <a href="javascript:goToSurroundings()" class="surroundings-btn">周边详情</a>
+    </div>
+
+        <!-- 引入外部脚本 -->
+        <script src="js/jquery-1.9.1.min.js"></script>
+        <script src="js/main.js"></script>
+        <script src="js/detail.js"></script>
+</body>
+</html>

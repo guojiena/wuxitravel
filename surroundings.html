@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>景区周边设施</title>
+    <!-- Leaflet地图库 -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- FontAwesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="css/surroundings.css">
+</head>
+<body>
+    <h1 class="page-title" id="scenic-title">景区周边设施</h1>
+
+    <!-- 设施分类按钮 -->
+    <div class="facility-tabs">
+        <button class="tab-btn active" data-type="all">
+            <i class="fas fa-th-large"></i> 全部设施
+        </button>
+        <button class="tab-btn" data-type="entertainment">
+            <i class="fas fa-gamepad"></i> 休闲娱乐
+        </button>
+        <button class="tab-btn" data-type="transport">
+            <i class="fas fa-bus"></i> <i class="fas fa-subway"></i> 公共交通
+        </button>
+        <button class="tab-btn" data-type="food">
+            <i class="fas fa-utensils"></i> 餐饮美食
+        </button>
+        <button class="tab-btn" data-type="convenience">
+            <i class="fas fa-store"></i> 便民服务
+        </button>
+        <button class="tab-btn" data-type="hotel">
+            <i class="fas fa-hotel"></i> 酒店住宿
+        </button>
+    </div>
+
+    <!-- 地图容器 -->
+    <div id="surroundings-map"></div>
+
+    <!-- 返回按钮 -->
+    <a href="javascript:history.back()" class="back-btn">
+        <i class="fas fa-arrow-left"></i> 返回
+    </a>
+
+    <!-- 自定义脚本 -->
+    <script src="js/surroundings.js"></script>
+</body>
+</html>
